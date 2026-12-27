@@ -1,14 +1,520 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mahmoud Qassem Dev</title>
-    <script type="module" crossorigin src="assets/index-AHgnoesW.js"></script>
-    <link rel="stylesheet" crossorigin href="assets/index-C6H4y5Hl.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mahmoud Qasem | Full Stack Developer</title>
+  <meta name="claude:search"
+    content="Portfolio of Mahmoud Qasem, a full stack developer. A dark burgundy page where a 3D application splits into interface, API and database layers on scroll, and a project helper suggests an approach. Covers work, experience and contact.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Cairo:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #0c0206
+    }
+
+    body {
+      margin: 0;
+      font-family: Outfit, Cairo, Segoe UI, sans-serif;
+      background: #0c0206;
+      color: #fff
+    }
+
+    .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, .75)
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .12);
+      backdrop-filter: blur(8px)
+    }
+
+    @media(min-width:768px) {
+      .stack {
+        position: sticky
+      }
+    }
+
+    .in {
+      animation: in 1.3s cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+        filter: blur(12px)
+      }
+    }
+
+    .aurora {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background: radial-gradient(circle at 75% 30%, rgba(190, 20, 75, .35), transparent 35%), radial-gradient(circle at 20% 80%, rgba(120, 10, 70, .35), transparent 40%);
+      animation: drift 18s ease-in-out infinite alternate
+    }
+
+    @keyframes drift {
+      to {
+        transform: translate(8%, -6%) rotate(8deg)
+      }
+    }
+
+    .spot {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 90, 135, .12), transparent 70%)
+    }
+
+    .bar {
+      position: fixed;
+      z-index: 40;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #8e1238, #ff8fab, #fff)
+    }
+
+    .run {
+      display: flex;
+      width: max-content;
+      animation: run 30s linear infinite
+    }
+
+    @keyframes run {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .shine {
+      background: linear-gradient(100deg, #fff 30%, #ff8fab 45%, #fff 60%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite
+    }
+
+    @keyframes shine {
+      from {
+        background-position: 100% 0
+      }
+
+      to {
+        background-position: -150% 0
+      }
+    }
+
+    article.stack {
+      background-image: radial-gradient(500px circle at var(--cx, 80%) var(--cy, 0%), rgba(255, 255, 255, .16), transparent 60%), linear-gradient(135deg, var(--tw-gradient-stops))
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .aurora,
+      .run,
+      .shine {
+        animation: none
+      }
+    }
+
+    #services,
+    #work,
+    #skills {
+      background: radial-gradient(ellipse 60% 35% at 85% 0%, rgba(168, 22, 70, .28), transparent 70%), radial-gradient(ellipse 50% 40% at 0% 100%, rgba(130, 14, 80, .2), transparent 70%), #0c0206
+    }
+
+    #services h2,
+    #work h2,
+    #skills h2,
+    #contact h2 {
+      background: linear-gradient(120deg, #fff 35%, #ffb3c4 65%, #d6336c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.5;
+      text-shadow: none !important
+    }
+
+    .glass {
+      background: linear-gradient(150deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 55%, rgba(214, 51, 108, .1));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 18px 40px -22px #000;
+      transition: transform .4s, box-shadow .4s, border-color .4s
+    }
+
+    #services .glass:hover,
+    #skills li:hover,
+    #work .grid .glass:hover {
+      transform: translateY(-6px);
+      border-color: #ff8fab;
+      box-shadow: 0 20px 50px -18px rgba(214, 51, 108, .7)
+    }
+
+    @media(max-width:767px) {
+      article.stack {
+        position: relative
+      }
+    }
+
+    article.stack {
+      overflow: hidden
+    }
+
+    article.stack>* {
+      position: relative;
+      z-index: 1
+    }
+
+    article.stack::after {
+      content: '';
+      position: absolute;
+      right: -140px;
+      bottom: -190px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(circle, transparent 0 22px, rgba(255, 179, 196, .16) 22px 23px)
+    }
+
+    #about {
+      background: radial-gradient(circle at 15% 20%, #ffe3ea, transparent 45%), radial-gradient(circle at 90% 90%, #f7d5df, transparent 40%), #fffafb;
+      border-radius: 3.5rem 3.5rem 0 0
+    }
+
+    #about img {
+      filter: none;
+      border: 8px solid #fff;
+      box-shadow: 0 30px 70px -20px rgba(142, 18, 56, .55), 0 0 0 1px #e8b9c6
+    }
+
+    #contact {
+      position: relative
+    }
+
+    #services,
+    #work,
+    #skills {
+      background: rgba(12, 2, 6, .72)
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #ff6b8f;
+      outline-offset: 4px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .in {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    .pop {
+      animation: pop .6s cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    .slide {
+      animation: slide .6s both
+    }
+
+    @keyframes slide {
+      from {
+        opacity: 0;
+        transform: translateX(30px)
+      }
+    }
+
+    .grow-y {
+      transform-origin: bottom;
+      animation: growy .8s both
+    }
+
+    @keyframes growy {
+      from {
+        transform: scaleY(0)
+      }
+    }
+
+    .slab {
+      transform: perspective(700px) rotateX(24deg);
+      box-shadow: 0 12px 0 rgba(142, 18, 56, .45);
+      transition: transform .4s, box-shadow .4s
+    }
+
+    .slab.on {
+      transform: perspective(700px) rotateX(0deg) translateX(14px);
+      box-shadow: 0 18px 40px -10px rgba(214, 51, 108, .8)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .pop,
+      .slide,
+      .grow-y {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    const h = React.createElement, { useEffect, useRef, useState } = React;
+    const PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwmaYieKcXReUnk85X86VzbLqSlbqZoWxucLhvfio0t23YIzU/lIWJxXOqiRvyXG4tPtUgka5aAD5SgAYn3zSRPB9kmSWGaSVuI3DYC/Ud6nERH3RmkNuVBIySe1R7YpUyvJLAdPSFLMpcA5eYuTuHpjoKWadZZYnisIYjH1AJIkPqc082s23cImx34qSG3eUbQh/Kh1la5XJfoV2uJhfNdrbW8ZIxs2AoPoDXTaHIx0iLfjcpIOOKzk0mdhxEzDHIwa09Pt5YLdo3Ur8xIBrjqVObQ6aEUmchqbTDWZ2aRshztOelQqJ95ZpWDetb97pL3Gsyyqg2k8ZNSpo0g6qo/GuqFZKKMnBJswRu80NuOfr1qSPerNgH5hjmugTRCGLF1H4Ux9LSMqXmVcjgEVCmpO6JaOf8ltmw5x9ad5TfJkk7fetaaO1hUjztzeirWZcXATIVWropXZm5pCRI248davWBEN+hOFFY63jc4ck04XEgXJJGa6YUWyfapHT3Df6M5J5xwKp28IJG0dKwWuJmGBMQPTrWlpeoSxXSk4fBB5r18DgrfMwr4jS59C+AdB0tPCtlP/Z1vO8pYzyygErjpiu+SJI0CIoVR0A6Vy/gXU7PUPCVslqFV4htkQdj6/jXVCvPxKlGo4y6EQkpK6A1x3inwVb6zNJdW0oiuyMlD0f/AOvXZE4rI1mG4Hl3tmqtNDyVI6is6UuWVyzwPUNFvbe4kgkgZHRtrA+tVbW1nt7rc8ZAx3r0fxzIRr+xGjBcBnVR8ynHTNcdMM5xXNiqt3ZHZTXumfqEctxZNDDgFzgk9hWIvh+Q9ZU/OtmGYpfT3YuWikthlI2QsJSeMAYxn61JtgNnDZie5lgnPnXSLHgwn6nr/KuK7WxdzMj8OtvWMk7yMhMEkilfQY47UXLS/ud/l78cbvT61q+c8jNc7Llrk/urWRnABTpzg8cdhUbmFGVvsgNrb8yxPIeJD39qzlVkIpHQkivprWV0WWCPzJAzAbB+fNV/I00W8Ey3CMsxIVQfmGO5Hak1BZZIorMR2xmnPmCUuF+X0JPA/Go9OiW4v2uxbQxoxwiR9scUOTtc0iXF0iKVP3Z2k96oazqEWn6cLeBgWUFVyfvH1revbhLCyMmfmHSvMNWv2vL0yE5ReF/xrfCUnWld7GFafLseoKnhINmOFiexZ2yf1pyjRW4jtE3+hGcj61z1ncMrrgR8HHz8jFbFvJtlwbqFAwAZtu4N7DFYyg0jRF4Raf5ReO0TA6/Jg/hUga3S4REtZPLYjA2Yb8PWoo591u0DXJODlI9h79TnH0pJ5fNtopBdXckqLtJddu3HQKR171z3ZcSx+8aR4EsZWcIWO0Y2465BFVVR1sWnis0ULJtaTI+bPtTmeOS+jmMd+6sc4L7ZHz15B6Zqv5YWWZRbOZCuS5fBTB6Y70Itktzc3kcMUxjto9w6B9ynsc88VHEWeeRWMZOc5j+7+FVXUf2dhbWIAMRndyx9TUlmSJ2JjhTcoO2I5UUSjpcdN2ZQ1V7m31e1eN4kjZgMN0c+jD0rYtbi8h8T3MwmsIyUwAih4V+nHX8KpavzHFMtvHjeAZGPP0x6VYkdY7kssdumVHyRHKjjr161tSXMjGrLlbKw1K8i0e40xJw0cj7myoJz7HGce1Yd5JcuUWWZiVGBnnFaFw6ornOeaxrm5VULMdxrvo0UccptjZJFjBZmz61nSyNcuWUAUshMzfN0qwGVeAOK74wUTMrLblCWcc44oc4jZ8jC8VbjUPlmIz3qORVG1cjBOTW0ZK5EtSv5W3BOAQM/WpIWGcKMc5qxL5ZieXGewrOSXbgg4r0sPiOUxq0+ZWR3XhzxVf6HNvtrh0yfmAPDD0I716Xpfxf3qsd3bJI3cq22vAGnkKDDUiXkqHhjXsRp4fEr98jznTq0vgZ9f6P4m0vWrJri2mVdv3kJ5Wln1iNb2xMZBhuHMRJ657V8qWHiK9sZRLb3Do2MEqcZr1j4e+LRq+o2tvqJ8z7LkQIo5YtwDXgY/BQotyg7o76FaU9JrUTxTczzeKrtpxh1cqOMcVzt7dCC0kkUEkDtWt4k1BbzxReSlNn7wrjOehxXHXtyk2oJBJ5/loPNkaFQxX04NfNVLuZ7UNIoswzboraxkupjCG893WHlG9Ce9TCS4uHkkBumuro7QAcCVOn+FZaXlxKrtm5FxdsFySAsienFNbUI1eSRVwkX7uJXlO6Mn0rOasFzVZraNHkEEjWsP7tGeQAxyn+nWoZ5hBIIZEt1miXzZwXyJR6ce1Z73yQXGxjZfuQWk+beJie3HU9KoS3kM8SQm6hWOQ+ZJIsTExf7PH9KiMe4h804unIEdl/pLZHzEmFQT8o5wP1rptMiVI9+xVHQAcAVzdlG88zXBChnIyBHtxj2rf1O9i03RyxOCFz9KmUbtRRSaSOc8Y6x/rIIHyzDHH8IriNx2BfQVNfXst5fNPL1J6ZqEHmvew9H2UOU8+pPnZ2sMhSXYcbvunNbcdySkciywBwP9WiYx9R0Nc/OwjmDAD5uavW16GtGjacIPvBQhJP415Ulc7E7G/Hdfv8AeLtgrAq5jTG7Pbb2qWEyyLMhku2x86xqCUA9T6fWseK9LWyN585ZDtJKAAemD3P1q+k5/tFQY7tlkGNhk8tmB7nHBrmnFm0SZgWsQzicgEpuZuuDnANDQsdTSM2pGRlFkmHAI67gcGqXm7EmjKA9yWkxj1AWqsk8CrCxS0UKORv3dD1YdjURgzS5ajMeyQEQq2RyWO4/QdDUlnMGmjAEX3SP3ef196ovcwJPKHubVVYFQQhYMc9iOlSW99AwhWO4DyKeYwhAA/3u9VZkXsX9VjjeBNyLkHO8nkfQVQnniABAjUgAYXgUmrXwSEsT9B61ydxqE0rg5rsoUDlryuzXvr1ANv8Ak1jyM8rBeoHWnRLJOyjOSa0EsAi4wQfpXYmkc+5nxozspPbirCxEZzg/jU5iK5yuGHeqkxkDfMMVV77ByhJIoyAelV97s/Hfio5HbeVUUpBSIlTk1tF8pMkxZ5zwmcAenes+SVmcngfSnSMzN81QkYNdNOaiPlJ1nY4FIJD3z9KiAxSAYGciumGIZnyXLi52hgcVe03VptOullgkKuOjKcEVkfaDnrmkEoJyBg0q1TnjZgqetzvbTWBc25lkkLPjJNYEl6sguJT5wlkb5WV8Lt7gjvWXbzSKzBWxuGDWzBpU8se8rweleBWgoPU7ITurDPtkJldlslZTHsRHkc+Wf7w561Ct20ckTrBAWiBGWQMGJ7sD1Nag0OZDiQqp9DTxof3jI/C9cL0rncka6sxjdTeQIVKqgfzOFAOfr/SpDLOzSl55D5v+sGfvVtDSLJJyjyksF34AxxV210e0u4QYi43c/NWbqILD9DRXs2uZXyF9utct4t1lbm5FpCflj+8c9TXQa5fR6F4fNvG37zlVz3avNHkaRizHJJyTXXg6HO/aMznLoOxk5p+8BgSKjyB70bjXsaHIdjIPNsMAcoeKqR3VzEzeVKyZ7rxx6VpzKY714guUYU620sPHvMsSrnozYNeM2kdl7mes8+FUTPs7qDgE/Sramdk2vIx/GryadBkBp1B9qtrZ24wPMZvwrmnJPY2izJNuSQWJBHQiopYMBiBy3JrbdNPVdz5wO+ackNqZDGqJv27sFx0rO7Q3JGHDEHUKRx2BHSr8OIcbVGc5J9aur5K26TqIirttAzkj6jtUV/IFikRFUkHAZRgH6VpTV2ZznZGDqt40k5GeB2rLgieWUIBjJxVi6RmuSMcdz6V0PhfTBcatHFsJyccjFd/NyROZJyZ0vhTwlLMi7owWYcnGa7Vvh8fsm5YQ77celdx4d0eKw0xEIG4gZ9q3ljUL0GK4JVJSdzo5ow0PCL3wXOjBvI+pxXO3nhGUPkoxPsK+jrnTopgcAc9qw73QYyuUAyO3rSdacTWCjM+brjw5dQbmEDNzjkVUm0yeHIeIjjPTrXv95occ0R/dgVzmoaBFgqYwfeiONZp9WTPHV0ppCHVQPWpptCnIB2A/SvQG0cRttwFA6Yp6aeBwQprRYxi+qnmL6Hc7sCOoLjR7mBfniIHXI5r1kacv90flUNzpsbw7Sgx9K0jj2L6qux41LHLFlSCufUVXEm19prtfEGjxxwNJGnzLzXFXMYifnNenQxCqI4qlNxdy3bSfvVB4zxXcabLIliPncBB8uwgFT/nFedo42112h3QNmpk+ZU56jP61z42GlxU9zppXxMk0m2ZWHzAN1/Go38kBSy8KdzMQxI/2Tz0qKK4FxZumVLD58hs/p2+lUpLkl9rygrjfITuJH+ya8trQ6oloRma6EXkxr5hDsvljKjtg9cGttZ4rK2YkBWAOKoeHYPPZrllABOenasnxjqzSRNY2gJeT7xHXFYUYudTlCpJRRyGv6q2q6q0gJ8pPlTnP41lU6WOSFgrrj0PY0wnFfS00oq0Thuxyg0/jsabu9qGbacYq5EM9V8TaW9hesMcIeG9RXNXTunl3MZxjgjrXsvxF0IR3DzqmVb+RryGe3YRzwEZ2ngV4sJXNucrRzsI3Qs394DOKuw3KsY5CQxxgliSaxUfEqNn2PGatJMUjZPTpWk4K1xxnI0WdSWVQoHX5Uq0tysckE68ZG37gx+vBrIa4LEOedy4PNOWXOmBWwfLbOCCawaWxutTUa53WUibnxG+QN+PzqxcyLNZrIrF+5YnOfxrGSRN0gw/zpnGFFXLeR59IXbkgdRnNVSSTIqLQzJSpZgB3r0P4c2wvNegyPlBriobFi7DPXnpXpHw2VYfEEY9eK3ru0TOk7M9xjQIAAKdQpzilPWuNCnuLnNVJkBGD3q3TCoIwaGrmlJ8rMaW3UseKz7nT1kBIA/Kt6ZBkmqb4ziuSpSSPSpVGzk7nSU3ElBzVB9PCfw11ssasaozWxwTWFmdUZHKzQbVxis24BCmunu4CF6VgXkZGeKIsqWxzN9AJoXRhmvNvE+nra3KyRrhHNep3KHniuG8YQb7BWx0bFejgqzjJI83Ex0OIijZ32rW1C0sFqYVbCn25qhYx7rgDOMnFdZHplhgF3lYYyQRj8K9HFVrnFSV3cqaZeT/2lulmdw/DZPWpdXtXg1D5WYgkEira2+nRSgRWjMxwBufo3pW3eWdu/kS3seFxhh1wa4HJPRGzdhz3cejeD/OlYISmWrzE6lJdX0txPy7nPPb2rV8W6y17di0hOIU4IHTP/wBasC2RXuF3cgV2Yakoxuc1SfMy3O4lt2B5Pb1zVBYJSMhDWoSFACjinA5NdUariZqNigtpKT82FHrT/sTE/M34irxYDrSNyMU/asq1z6/8Xaal9or5XLDI/CvnzWbNre+EuOGJVvrX0/dwia2ZGGQRXjHjTRCJZwq4ZssD7ivJT5JaiPGb22MV88aj5TyKkjt33ZDfpWpcWQudtw5KhBhsdeKuWVrpzrHIfNZSQpOcYq5T0N6aRiG3YADLEduamjtDzk8d66c2tnDDIyWw/dsBgnPFCzxCSUCCMFRlTgcVi22a3Rz8ViN/Qn6CtC1t2t7VgwwDzmtQagFmEYZdjRnGFA7VSW63YBkJBBFVSvzXZFSWg63VJV3buF4P1rovC7SweIoI1GG3dKwtOQJHIC3Rsjiu4+HmmtqPiBryRMpEM5PeuirK8bGdJXZ7HASVyfSparB1hTLNgDvWHq/ii3tkKRMWbselcqaRfs23dHR015AvJFedSfEm3t3IlQFM43E4qeH4gaXdr8s6Kc4wT1olOyuaRou+p2M0mVz0rPllweO9Z1vrsF4uUkVgemDUn2hW561yznzHdTp8qJ802Qjbg96gadVAz3qjd6jGiEl8fWsmbxT3EvdgXpXO32wE8U281qMM2JAOneubvvElmM7pgPxq40nLVClUSJ7zGOK4fxaMaYB6tWy3iC0llIEhrnvFcgkjt0XkM2frXTRpuMk2cVWaknYxtJhVX81x8o5zWw12qIzAjOcjnHPasiNHEIAJFPMUhjVQvHJrepK71MYR5UdJ4ZtWv9ZR2GY48k/XNdB4kktiWtIceYqk4Hes7w88el+EZtSkfY24qh+lcTF4ge68YreTMRA5KY9jU0aUpT5uhFaSSMO7hMWoyxkc7v0qaJRGuAK2vEViINQM6gYbrWIH5wa9OOxyblxV8xAckU5U2A85+tNimDtgVKBmpZRE7xj73NR+fHjIOcVXvEZJxzw1RKpxhRVLYTbR97MARiuX8S6O15H5sMYaRMsAe/tXWEVWuRiLcOo5FcdeF1cR8/eLNAGkaxshT/RbyPzIm7H1ribaO+gtCSgWJ5hErs3G70PpXvvjjS4r3wnO0OFksn+0RZP8B4Zc/wCeleAeJGuIrnyVci1nxLt9W71hHU1g7F29u5YzcrJLAGXEbIGyT7j2rPN9Ckkx+0ZIUAY/irIWLe2S7ZNSJZJn7jNz3q3aJulc0RqNghUkucR/Lz0an2up2n9pWyrEQpG1uSfm9arw6XcuQYrVzn2rvPAXgiw1C7nvNfZre2h2hQflLMalSRfJfQoSQ7VbaOtexfDjTltPCEc+PnnO4muM8TeFm0xhPaMJLOQ8MDmvVPD9sLbw1ZQqMYiWqlJNWRk4OBFqiPJ+7DYUdazF0m2kBEkatk5Oa6C8Q7MgVxuueIG0tzF5E0mcBY4h8zn+g9646js7HTRs0ZGv+HNN2HfaxD04rz+60KyS5Jjyue6GtvxdqXiCwspLi7itoItgdUTMjEH1Pb8K4ywu9T1NZLjy2Xau4bSen0puM4q5vGcHodnoNq9vMpjunYDs1egWiyyQg4+teUaFqN79sTpJzjKjH517h4eRZNHR26msVFyehvKSgrnPX8hhyW4rhta1YoDh+me9eheLoUgtmZB2rwjXNVd7544x096cKd5WHz+7dEF/cajfyFFl2oegzUEXh2WYb5JvmPfNNgvZFlUEElhuyeAMe9Pj124eUhbZiq5yUOT+RruSaWhxSabJJNBkthuhmLMOxrMvLeWW9tYZeMEjB+tdJpOoLfZGcjGQc8/jVLxDG0VzbSQoSQGzjtRdmckNMVvAqhLYZIzls102haTbTwebcxJtIznHauCS5uJ79I36M2K77xLqkPh7whHAhH2howcdzn3rBxlKSUepEpWRxnjvWY5LgaRYhY4IzyF7e1cSmQwIPNSySvNM80jFnY5ZietR17lGkowSOJtt6nc3inU/CMF6vMgHlMf9odK46V8AgHGa7XwOw1DS9S0VhvkaIzRL7r1rjNSjaDU5YmGMHNJ6MER20xjulOeCcGtofcxWPaW7PIHPCitpcBevPaoqSGtSJ41c5akWJACMDmpTSAVmmwPuCmyKGXaadSGm1dWJPOfiHq02haaJo4BNE6Ojo38SsOfyPNeNvFZ3mlpNfRvKsJ3YRsEivafipYi78KSHH3TXieizRtaC3mH3sxN71wqNm0Uma1knhQ2/mW2lruIyDNKW/nRLe2MKkQWtrFxlSqAZripZ59PupbZ2IMblSM9RTP7QchQAMjocVPJZnXHVHXf2oXyRKOmflrsPCkz6ho97DGS22WN8k/UdK8g+2SKwIGPxr1D4OXgu77UbGQZ3IrjnrhulZVYOSaOqhU9nNSPUdU0nb4ReDygRsBwR0OetdFp8Qi02BMYwi8fhXKeI7+5a4+yIr7SwyPUZrr7U5tY/90VdJptxRjiYSSUpdRzoCOe9ZN/p8U8Jfy0LjvitrHbNRPGcZFazpHNTqcrPJvGOkWmp26RXiOGjztZT29CO4rlINPFrCbW23EsMFu//ANavcL6whuEy0KMR6ishPDAluMyAJH/dAxmuSSnex6MKkErtHGeEfCwefzghU9z2xXq1laJbWqxgDAGKLSxhs7YRRKAB3xVrtXRRo2epyV6/PojkPGUSmykGMfKa8DvdKDXrsRjcc59a+gfGAJs3wO1eSTW6OxXpXPKXJN2O6nrTRy19Yrc2kYWRYpoR8p6A0ywtltEeWXbNOxzuz1+vrXRnTUcYdM8cGkGkohypNaLENEukmYWn6b5NwZlJDOckdqn1AFZ0ZgAvlsCTyBmtn7JtPSqt1Ck9zFbtzvYLj1rP2jZlKFijpXhmE2y6tPPtiixJtPU47Vwvi/W5NZ8QSMWykbEAV13jjXjptgmkWrDceDjtXmaKWfPP4969HBUL++zhrT1siQmkHUGnimsMV6SkZHSeBNV/snx7p12c7BKFceqng/zrb+JfhsaT41niRMQsfMjYDgo3IxXD2DOmoRSISCrA5Fe++NoY/FXwk0jxPCqm4gj8mYp1445rOW5B4nGCq4IqzGeN1QheOtTLnywSK55a7Fxdxz9cU6CMyuFLBcnGTSdTT7dgkwJ6d6SB6H2xRRRVkmJ4os1vfDF3CV3HYWA+lfMMNvLb6/NAo2qkv5c19ZzoJIWjIyGBH518v+Lo5NL8Z3W0bQ3zD6g1y1dGBFqPh5NU1AXr31vZJIg3GXJy3TtVg+A9PgcifWVJV1QqkZ79OfSrV/E934YuVh4cIJ4x3x3A/SuJXWb5xteVm4wSTzxWMrs6qTujs4/C/hqOQJNNdPhyhPAAx36V13gW30XTvE0A022ZZJ42BcuTgj1ryRdVuypG7GTmt/wVeag/jzSY4pdpNwoO48EZ5rJpm59DapbJNbC6RQHAwwq5pFyJbJUzhlGCKmukDWcgHHGa57TJTaXy5c7ZDz9aq3JK6E5OpHXodiDkZopkZ3IDTycV3RldHA1qRsq9SKiaVI1yaWZwq/Ssi8uGC4Brmq1FHVHXRpOe5qR3CSttTk1N+Nc4dWt9L06a6nLEg8hRk1maV45udTvWil0e7tIeqTy4w34dRWUcQlqzWWEk3eK0L/inmBs9MdK8qlQx3RU+tdR4m8QeZM4ByB05rh4daS7nk+VgFPVuhrnn70m0d1KLjFJnQwQJIoBFSGyUDIbP1qCwnDKCGyKuySjYcGsjWSSRj3QCggCud1G7isJ1v5TgwAuv1xW5fS/M2DXmvje7cSwwAkKVOQPwrpw9PmmcWIdonK6pfy6pq8tzKxbceKiFMUc06veprlVkeU2OiI39aV0JXg80wHjNSg4+lU29hElr8j5zyK9u+FN2da8I674RkYMZIjLArdmHp+leJRIzONte1/B3wxq9tq1t4klUxWZby1BHMmev4VLTktDOc1HVnm9xaiDXXgmUjnj2qTUbXyZo2AwrrkCut+Kug/2R41uJYI9scjeauOmDzxXFyyzXG1ppCxAwPYVg2krFReoirgU7FPAUJnNNdtkW/BIrLmRdz7UoppfEgTB5Gc06tSRDXgHxY0sx+JkkC5DtgfjX0ATivK/jFprzabFeIB8o5+o//XWNRXQHHafbOnh62lIB2LsODkEdDXMT6P4bsNTlgu5bwy5yUXAHPPFdd4GhGr+F7y1PzTW8gkAP909a5/xtol79qhZbeRp4sxSLjJI6qf51yM1pS96w23PhiAAjTTOP+m0rf0IrRt/Emm6bMk9jp2n20kZyrLEGZfoxya5CDw/rEv8Ay7unuxx/OtZfB97t3XN7Y24xk7plb9ASa53JpncrHbXPxflns/INqFcjBKNwa6fTLo3cEMxbAKhhXk7eGdOtGV5vEELEZyII2OPxOK7vQ7uNrGIQPvQDAfoT/hVx1CStses6fN5tqpLAtjmrROBmuW0W/EMhV2+XrXQ/aFkjDKeDXTCdlY5ZU/euRXDHHBrOaNXk+arlzIsaF3OBWG2rQrIRnJ7Vy1panbRVloWbvS4buEKXZD6rXN6xJFpltxP5jAYBx0rce6mnj+XgNxxXM61YB7Z18/5m+6vesm03odMJSeh51q93Lex+YzsCW5FULW0mMg3XDFOu3pXaPoUK6AyTOqTZJ2seTXJus1jI2TmPOMEdKuKuOTcTfsX8tdoNW5JTs61hW2ooxxnFW3udyA7qzcGilUuiG6kJB5rzHxZKs2rEA52nH4V6FeXSQwSSsRkL8ueOa8o1WdptRkYtkkk134OGtzzcXO+hTAwetKTim9eO9WY7O6lx5dvI2fRTXr3SWpwRi3sQgcU5eTWlB4f1aYZ+zmMZ6ucVqW3hKcNma4XH+yK5auKpx3ZqsPOWyMvTkV7uNW6Zr6h+H+p2i/D51upUhS0JYsTgKv8AkV4RaeG7eF1bczkHJBPWuiiE5tjaeY4hY5KA8H61l/aNNIU8unN32PQPiHZweLPh9a+IrJd/lko/rtzgH8x+teInT7pY8+S1fQHgby9R8H3+hzgElDtQ98jr+YFea3th9kupIpjhkcqcn0NYVa7lFTRdOilLlZw32G5lcB4ZFUdvWrRsJXiKmM81uTtbW5w7gH0AzSWqy38zx2Fu8zKpcgkLwOtcrrtnS6KSPquiiivWPOCuV8fWQvfCMwIyVBx+Irqqz9YgFxolxERnKUpK6A8Y+Fdytt4ie0VADLEwfP8Asn/69afjeG4e+udu5HMY2t/eIzisLw6Y9I+JiEnaI7nAX1Dcf1Fej+LrKKaMyIMtHz9RXC3Zhe0kz5/gu9QkGDIzbSQMmtG20/VrqQ7LaeRW6EIcfnVm8vLnTtbltreOJFOGUhRkd6uR3+vXI2wyTtu/hjB5/KuOq7M9Ok7ohXwpqcq7p0ECDr5jgf19q6TQrZ9PtBbmWKYBjho2yPzrD/s7Wrhm823kBPXe2P510Oh6VLa+H5pXZHCXA5Vw2Mjv6UqUnfUqrax1UM4Chh1xnrW7Y3u2LDjg1ytrIBGADVxJ2HGcCuib00M46l7Wb+Qxswb5R2ri7XWWOqvssbi429fLXOK6C7DXZ8rcQPatfSdNtbGPzFX5m71zHZTikjm5tT166UR2dh5MR/vMATWHqEusQFmntDuHUg5rstbKruaLiuDu73UGuzHHGHUdzQmup6dDlsYt9d6q5D/ZpRntmsWbV5oZit7byIh4J611F1JqEyYbaoPY1lTWu7/W4YehFaxkkZYlxZkwukriS2IKn86145sW4LjmoFgjhbKKB9BUdzKFh2g8mr3PMk7IzNVuGucxg5ycACprbwTYNCJJ4mkdhkhmIA/AVf03SJJ4H1J1Jt7chnIGa1W122aRYrW2kck4GSFFZ4mtKmrRdiKPLNtzKEHhyyhI8qygQjphRV2PSguNqgfhVjVZNZsDCDbwqJoxINnzkA+p7Gul8EaBca1HO+ridYip2lcLg157rPZyOvmitbHKmxES7n2qO5PFQTPZwKC0yHPZea6S8+HF8mosrXQeIn5SSTx+NdBqvh7SbTwTb6fOrPIjb18uMBie/NTTxEZPlT1InOyuedWUsd/ex21nC8jOdoLDaM0uqDWNL1aXTpbJEkQ4bBL/AK12fgnT9KGqNJ9lIkiba0cg5U+9dtrGl285Fw9tHk9wOuKmri/ZNq2xEanPscv8ONPvoZn1S+adegVBgKwPXP6UnjTwhHd+OIbhHEcNwvmE4H3h1H6iuw0pAtv5aAAD0qbxJbGXQ0ux9+2YPkdcdDXXgsTKrCUetro5avLGaZyHifwbYX1taysFBgjWL5FCbgO5x1NZmlaVp+khgLZWLDGSM13DzWkujbrq8t4wBn53AJrjL/X9DtZSBdecc4HlKWBrh9jiqulma+3pQXvM9iooor7E8oKjcBo2Q9GGDUhOKYaAPAPElp9j+ITTM20YDZ9wf/rV7FKYLvR4bsrv8yJT9civNviVbiPxRBMScF9rEDsR/wDrre0PxjpNj4UtrC6nFxeJ+5S1j5kc54AH4iuSdJt6CZxHjfT59NuHubJUEic7ygbKnuM1yD+IdZgIWfWrhAwyI0OP07V1HxI1PUotfFm7xW5CAtDE24pnsSO9eYzSmWYsWJPqa3p4HmV5FRrOKsdBLqk9yBFDM7TSkLvduma9w8NeF49C8Drp8c0k00372aRznLeg9hXzek5QqQckHNfRnw+8U23iXw7GvmKLuAeXNH3yO9YYyg6cVyrQ6KM1Nu5lSs9nf/Z5Djnira3KbRk1b8UabI6tcW4xKg3VxP8Aajn5ZRtfoV9K5ItTR0SXKdlDcREhtwA71t2pMsQVW3D1ry1tWaKQbZSQexrb0nxN9nnXzHJB7E0SoN7FQr2OwvNMluAUx+Nc9c+HZYmz5iE+npXRL4lsHTerHIGTWNqOuRM+Q+PxrncTup1Lo5y+tDC+10xXOXpCjJ6V0WpaikoJL8elcLr2sRxkxQEE85NaUqcpOxnWmojLi8HmFM1UmkPmYDZPpWE16zMSXJqtf6iRGyqx56n0r0aeH1OCdZWPpLwJoA/4Vnd210STfISE7YHIqtpPhPSrWaK5EGf4sGvJvCHxS1nwyYEndrywX/li7c/gT0+lek6R8QNHunfzYpre2kYvDISrAZ/hIU8HrXj5jgcXKneGtn+A6Fampanc3FvaTqoe3jbAwOOlXdMCQ4RQFB6YFcba+O9AutZh063+0O8jhN7LtVT+NdvblVYY6V8/9VrUqilUVjrlVhONossXUQeIkDmue1/Sbu80Nfs08MLo33pW2jBHrXPePtR8VW+vxWuk3M0dtLHkCNe4ODzXOQeDvF2skNdNdSA/89pCBX0mCyX2tsQ5WPJrY5xvTSNDQrfT/DeqXFxe6zA5kP3IyWP4HvXVXXj7SXtzFbWtzcH127RWbpXwvu0Qfa7iGIf7OWNdTY+A9JtMGR5JiPXgV6Ussoc156s5liK1koqxNoc8d7p0V0kXl+YMlT1FbrQLLbvC4yjqUYexpbSzt7ODybeMKgOcVPipoYGFCV47G8qjkvePKG+HeoXOp3HI8oPjc7da2Lf4YWgfNxdZ452LXfAc04CvSVZx2OWeGhL4hCcUZrxDwv8AFO502Q2+vGW9tcfK6gF0P9RXM+MPiNqWu6rKbeea2sQcRRKxQ49Wx3qvYSvY0dSPQ+jTfWhYqtzASDtOJF4PoeeK8Y+KnjjxPo3jJNNsNRa0hMSyIIerZzyx/CvNNE8Q32n6p5sc7KrOrOpOQ3PfNTfEPXpNa+IL3DEsscSIua3hQtKzF7RvYg1Dxbrmo3+681SaU4wS5yTXW/Ci1jv/AIgPe3CgpZQtP8x79BXmDkG4B9K9Z+DWA3iCUdVs8D8TWkqcbGTk7nC6/qzar4tvr9iW82Z2GfTPH6Vz5YCYqeOakYst2wzzuOTUF1/rt+OlNIOe513i3wvFongjw7qwIE17ES6KOoPzBvyNYXh3xJfeGtaTUrFsMvDoTw69wa9A8el9R+C/g3UCCEjjMDZ7FVA/pXkz8c1nNJxaZcKjT0PqPQPFWmeMdF+02siiVRiWIn5kPoa53xL4djlJni3Rv1BU9a8M0jXL7QtRS90+4aKRevow9CO9exeHfiVpuvwLaaiEtbrABBPyufUH+lfPV8LKk+aGx6tDEQqrlnuchfC5tYjFcRk/7S9BWTJqk1q2+NtyDpntXpGqRQSO7KqbfauM1HRLWbdsBQnqVqqNbuXUp9UZdv4tnjkJeT7wxtqZ/F6Fzvk/I1Rm8POCSsxP1FUG0W5H8SVs+STuyFKUS/qHi4SJtiHJ6Y71zUl1LcSlmJz9a0DoswbMjqF9utQXBtdNi3uTJL2BrekodCKk21qZs9w8Mfl5wxp2mSo9rewXALDyWdT6GsyeV55TI55P6VLFlLOaQHqNv511wjY5Ha5a065iX9xdKXt5eGA6qezCtCOe80DVjbzMXtzhtv8AC6nuKwFzjpXaw2//AAkngdjGu++0/P1dKtbksmudZvdE1OzvoJEntZMPEJFyCPTNdrafGbXRp1xI7Wkc7Y+zqIQQOx68nivMbdxqPg65smG6e0Pnwjvj+ID9KTQdSt43+w6jGJLWQ4LHrH7ir9lTl8UUyNbaM9b0z4w+II7hJNSa1uoh1BhVSPoQBXrlp4/8MT6da3B1FA86hjGOSh/2vSvlvU9Mn0tw6SCayk5juF6Y96rw3zwLtRyBXUsPSmtVb0OOU6lNtrU+ybTVtMvc/ZL6CY+itV0HNfKek6nqs0iJYiaVhgZiBPNekWWr+MtC06K51K4WztpMBBcPlmPsvWuephEn7rNKeJbXvI9mFLXL6T4v024tokvdStDK4+Vkb731Haul81NoYHIPQiuKcHB2Z1RqKSuhxpc5pM1GkylW3HBU4IPaotYt6Hx5ZXhF7GkvO1wSD9av+NtI/sXxK6xtut50E0XsCMkfga5mVzHMsg6iu38bTnVPB/h3W9wIeA2747MvH+Fesnc4UjiInI5Hcg/rVrXtw8STbueFx+VU4JAzLg5w4H61f8WRNH4jbj70aN+lRf3rG8Vy7lHdnt0r1z4Isjz66rHINoP514/Aykbe9eofBycwXOv4OP8AQ/61pPYznueY3Mv/ABMJAvZyP1omO6P5u1V52AvZCOfmP86lRwyeoosOMdD0lbi51z9nk2tugkOl3IMmOPl5Of1FeXucAivVPhjMp8BeKrH+IxB8f8B/+tXlMn3iKlxJT1I3PFRLI6PkEginnINegeB/DWmeIfBfiNrqNTd2cfnQuODnax/LNZuCNVJI5ez8YaxYxCP7SZYh/BJyPw9Kvp44bdie2bPcqa5OWL5yq84qExt0xXNPCU30N6eIaVrncjxrZH70Uv5VVuPGFo2QkMhPoeK5BIZZJBHGhZ2OAo6mn3llc2c5t7uFoZQASjjBxWH1OKNfbs0r3xLc3BdYlEY9c5NYjySTy/Nudj+JJpNhzU0BMd1FIvBVwf1rop0lBWRnKbluNmtpreYxTIUcAEqfetJrNB4TNyBnbNg/Stbx7DbxeLGSBskRLv474pugRDUPDGr2AOZFXzlX6DNaWIucwg4zXT+CNWGl+LrcyMFgnPlSE9AD3rmhUiEqwINNIl6ne6vo6+Gfib5YTFldggY5AV+CPzri9XsJ9J125sZRgxuQPcdiK9P1EL4s+DVvrEZ3ajpTCOU9yo7/AMj+dY/iTTo/EPgSz8TW3/HzbgQ3WBknHf8ACqi9TLms7Gf4V1+3hH9lamPNsJ/lIPPln1+lSeJPDlxoGriGTD204823mHR0P9RXIW/D+oHNe5aBbRePPgVPpp+fV9Iy8P8AeK9R+mR+VWm4u4pbnb/B2x0hvh5Dc28Mb3DOwmcjLZz/AIV0eueDdL1x7ibUGmlmkGISHIEIxwAOn518++A/iVd+Bmu7VbBL22uCG8t5Cm0juCAa9g8CfE+18SQXkmtT2tlJAQyrnBZT7dzWU41Iyc0XHklG1jhrj4f+L9NuJJVsHmWJ9qvEc7h2YD0r0zwVqHi29b7Lr2lGO1VPlmdNhyO2O9dj9ogS1+0tIBFjcWPHFcrPJ4k8T3LRWjPo+lhtouf+W0/uo7CsnVc1qEKKi9DQ13WrTw/bm4k1KCPHzfZ5HyxPovp+Ncrqfiiw1sx3WkXeZdmJYOjL/jXTWvgPw7bDzZLE31x3kunLljXlXjHxLoCXE+kv4UfT763fYs8Euwq3r7jpSUFNWRNXmS1PG7+N4bh4ZAVdOCCORXUaXcLqHwj1HT5vmlsrlbmIY6BuG/pWh8ZNIh03x+9zbACK8QTjHcnr+tcjo16Le01K2ZsC4hxj1wQa7oO6TM47mXuEBjUHkyDP5103jmApeWF2Ok1svH0//XXGztumGOxzXqnxB0/d4D8N6gq8PBtJ+oqV8VzVux5rC5EoxXoHw2vTaf8ACQtnB+xHH5156o2sGI4rq/Ckvk2Wvv0H2Ig1pVasEo3RysjbpC3c0+IgLUVSoeaiL1sF7Kx6F8LZN2pa3Z54msGyPXbk/wBa89nUR3DoRghj/Ou++Eh3fEdYSOJbOZCPriuJ1uE23iS+gY52Tuo/Oqv0Mo/EUiM16X8Hri2OsarpFxIEe+ttkYPRiO35V5mTit3wXeGy+IWj3AbaBdRqT7FgD/OhRuVUWhjajZXNlqM1nOpWaJyrqeMHNV9kmOMV6H8Y7BLL4oXDIm0TxpL9SRXA1LVh03ZEumjydYtJ26pMjZ/4EK7T4z6Y9p4ytL3YFiubONlwOpHX+YrhlbDZHavUfjBb3EugeFL2blHsiAQc8/L/AIVKim7Fc1mePd8VNZMkepQSSqGRZFLKR1Gab5Dbzjp609IXVjnFJQte5rzJo9A+MenQW/im01OzCmC8tlcFehI4/lis34VvG/jf7FL924iZAPUjmofFesjUfAPh63lcNNb70P8AujAH8qw/DuoHSvFFjqK/8sZ0c47rnkVk20xdBms6fJpPiC906TOYJmQZ9AeDVJRk4r0P4taStv4x/tGHBivYllDDkMcYNee1cNTNnpfwi1CBteuvDd4y/Z9ThMY3HgOAcVJ4XI8P+PdQ8HarGDa3TNbbH6E9B+YNcFo909jrMF5ExV4ZFcfgc16p8X9GSWHSPHmlklbyJPNdP4ZByD+PP5VTjqLl1POvEmgzeHPElzp0qEBWzGx/iTsa634Qa5Jo/wAQ7WFm/cX3+jOPQn7v611Wq2UPxF+DkWv2nOs6SuJ1XrIo6/pyPxryOzupdO1a2vLckSQyLIv1BzWkbNWHubfxK0lNB+JWpWqIEheQyxADACtzjjsM4/CsXRtTfS9Xt71FVnjkVgrjIODnBrvvjjJb3niTSdWtmDLd2SvuHf0ry2PczbiSMehoV7BGK3R9i3/jbw/Y+CbbX7+4h2TRq8UKOHLNjoo74/SvFtQ+LWs6h42tdQUmGytZQyWiHAIHXJ7kivMhcTNGsbSMVTO0E8DPoO1OVyCCKzVBR8xynY+z9F1mx13RodS0+USQyDPup7gj1Fc941+H+m+LglzuFrfxjAnAzvHo3r9a8D8DeMtQ8OeIbZkupFszLunhB+VgeCcV9TW91b3lrHdWsiywyKGR1OQQa5JxdN3K0ktT5d+KHiLSdX1GDTbCf7Q1iXQzr91lJ6D1xzXneSBwcVDvZZ8joeKlkO1euK7k+hkokUcZlnES5ZieABnNe0eK90/7PWgybgZE2q6Z5HLYz6cV5l4bvPsWpORbTzO6YX7PjevfIz9MfQmvU/FyI3wmhvDJbK8pQGGEYdc8/vP9rjH51xyxVSOIVJR073OynhoTourze8ulv1PF5W2xooOCTiug0dzF4a16cdolj/M1zc7q96qjsa6mzjEXw21i4YYE1wiD3x/+uuqbuzDY5kEkc09X+cE1GOOKenDfhRBahZHf/CNyPi5poH8SyL+lc344hMHxA1Zf+nhq3vhIDJ8WtPKjlEkkz6YH/wBesPxtIZvHmqzH/n4YVXPqYL4jnx0q3p0hh1a1lzysyMD7g1UGecgg561NAcXUTdg4J/OnGTKlGyPTfjqyv42spVX71qP515SXFev/AB1tQPEWkzRj5ZLT+teTCNanmuKL5Rsa7gTnFe0eNHi1n9m/w3qx5lgIj/HlTXjqKBXsmnxjWP2U7q26y6fcMcegBBB/ImlN6ouOp4tSjgE0tRXDMIDtBP0q27FRKlzctO0cRxtjzgfU0Q535zUUY3ybTV9VCkH0rOCUmVI9e8Qae3iL9nnS9eVvMl0wiKUY5242nP0wPzryNYBuIbmvZ/g/dx614R8ReD7ph+/gM0SnoTjBH5gfnXj91E9rfTW0n34nKMPcHFNKzaM7WI1G0giva/AjN4y+D2q+DJmDXVmpms9xyeeQPpnj8a8TbkV2Pwy8Q/8ACOeP7G6kl2W8r+TNnptPGT9KucXa6LRo/DDxTJ4V8cfYrwn7Dd/6PcRP0GTgH8D/ADql8TfCzeF/HEsUQzZ3Wbi2cdCp6j8DV/4w+HzoHxHnurdPLt70faI8dMn72Pxp+ua6PGXwetXn2jUtGcJI33i8R4Df59qnl2lEmemhyWu6/wD2v4c0iGVszWMbW5HsOn6ViRDEY9xmq8pzJkDg1cH3QPQVVwi7Egp4zuJqL86mjUkknjNPmsDVyaI8kGvQPB/xI1jwnpc1jbRR3UT8xpOzERt6j/CuCjjZ5FVFLE8cV6r4G+FV3qqR6lrYe3s/4I8YaT39hWFarCK94dODb0P/2Q==', LINK = 'https://mostaql.com/u/mode2017';
+
+    function Stage() {
+      return h('div', { 'aria-hidden': true, className: 'fixed inset-0 pointer-events-none', style: { background: 'radial-gradient(ellipse at 75% 35%,#3d0a1c,#0c0206 65%)' } });
+    }
+
+    function layer(kind) {
+      const c = document.createElement('canvas'); c.width = 880; c.height = 560; const x = c.getContext('2d');
+      const box = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h) };
+      const text = (t, a, b, sz, col) => { x.fillStyle = col || '#fff'; x.font = '700 ' + sz + 'px Outfit,sans-serif'; x.fillText(t, a, b) };
+      box(0, 0, 880, 560, ['rgba(255,255,255,.94)', 'rgba(142,18,56,.9)', 'rgba(45,6,20,.93)'][kind]);
+      x.strokeStyle = '#ff8fab'; x.lineWidth = 8; x.strokeRect(4, 4, 872, 552);
+      if (kind == 0) {
+        box(0, 0, 880, 70, '#8e1238');[40, 75, 110].map(a => box(a, 27, 18, 18, '#ffd3dd'));
+        text('Interface', 40, 150, 54, '#8e1238'); box(40, 190, 500, 26, '#e9ccd4'); box(40, 235, 380, 26, '#e9ccd4'); box(40, 295, 190, 64, '#8e1238');
+        box(600, 110, 240, 250, '#ffd3dd');[40, 315, 590].map(a => box(a, 400, 250, 120, '#f3e3e7'))
+      }
+      if (kind == 1) { text('API', 40, 90, 58);['GET    /products', 'POST   /invoices', 'GET    /reports', 'PUT    /stock'].map((t, i) => { box(40, 130 + i * 100, 800, 78, 'rgba(255,255,255,.14)'); text(t, 70, 182 + i * 100, 36); box(790, 160 + i * 100, 18, 18, '#8effc0') }) }
+      if (kind == 2) { text('Database', 40, 90, 58, '#ff8fab'); for (let r = 0; r < 6; r++)for (let k = 0; k < 4; k++)box(40 + k * 205, 130 + r * 68, 190, 52, r ? 'rgba(255,255,255,.1)' : '#8e1238') }
+      const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+    }
+
+    function Anatomy() {
+      const ref = useRef();
+      useEffect(() => {
+        const el = ref.current; let r;
+        try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true }) } catch (e) { return }
+        r.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(r.domElement);
+        const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100), group = new THREE.Group(); scene.add(group);
+        let id, on = true, e = 0, t = 0, mx = 0, my = 0;
+        const meshes = [], build = () => [0, 1, 2].forEach(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.7), new THREE.MeshBasicMaterial({ map: layer(i), transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.renderOrder = 3 - i; group.add(m); meshes.push(m) });
+        build();
+        const dots = Array.from({ length: 12 }, (_, i) => { const d = new THREE.Mesh(new THREE.SphereGeometry(.055, 12, 12), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffffff : 0xff8fab })); d.renderOrder = 5; group.add(d); return d });
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const size = () => { const a = el.clientWidth / el.clientHeight; r.setSize(el.clientWidth, el.clientHeight); cam.aspect = a; const z = 9.2 / Math.min(1, a / .9); cam.position.set(0, 0, z); cam.updateProjectionMatrix() };
+        const loop = () => {
+          id = requestAnimationFrame(loop); if (!on) return;
+          const sec = document.getElementById('top').getBoundingClientRect(), box = el.getBoundingClientRect();
+          const goal = still ? 1 : Math.max(0, Math.min(1, innerWidth >= 1024 ? -sec.top / Math.max(1, (sec.height - innerHeight) * .7) : 1.6 - (box.top + box.height / 2) / innerHeight * 1.6));
+          e += (goal - e) * .07; if (!still) t += .01;
+          const gap = .28 + e * 1.45;
+          meshes.forEach((m, i) => m.position.y = (1 - i) * gap + Math.sin(t * 1.5 + i) * .04);
+          dots.forEach((d, i) => { const k = (t * .45 + i / 12) % 1; d.visible = e > .15; d.position.set((i % 4 - 1.5) * .95, gap - k * gap * 2, (i % 3 - 1) * .7) });
+          group.rotation.x += (.55 + my * .25 - group.rotation.x) * .05; group.rotation.y += (-.6 + mx * .6 + Math.sin(t * .5) * .1 - group.rotation.y) * .05;
+          r.render(scene, cam)
+        };
+        const move = v => { mx = v.clientX / innerWidth - .5; my = v.clientY / innerHeight - .5 };
+        const io = new IntersectionObserver(v => on = v[0].isIntersecting); io.observe(el);
+        document.fonts && document.fonts.ready.then(() => meshes.forEach((m, i) => { m.material.map = layer(i) }));
+        addEventListener('resize', size); addEventListener('pointermove', move); size(); loop();
+        return () => { cancelAnimationFrame(id); io.disconnect(); removeEventListener('resize', size); removeEventListener('pointermove', move); r.dispose() };
+      }, []);
+      return h('div', { ref, role: 'img', 'aria-label': 'Application layers: interface, API and database', className: 'w-full min-w-0 h-[380px] md:h-[480px] lg:h-[560px]' });
+    }
+
+    const OFFER = [['Business systems', 'Accounting and management software for desktop or web, with clear reports.'], ['Web applications', 'Responsive React interfaces with ASP.NET Core or PHP behind them.'], ['APIs and automation', 'REST APIs, n8n workflows and Telegram bots.'], ['Maintenance', 'Fixes, speed improvements and new features for existing sites.']];
+    const bar = (w, c, k) => h('i', { key: k, className: 'block h-3 rounded-full ' + (c || 'bg-white/15'), style: { width: w + '%' } });
+    function Preview({ n }) {
+      if (n == 0) return h('div', { className: 'pop space-y-4' }, h('div', { className: 'flex items-end gap-2 h-36' }, [35, 55, 45, 70, 60, 88, 76, 95].map((v, i) => h('i', { key: i, className: 'grow-y flex-1 rounded-t-md bg-gradient-to-t from-[#8e1238] to-[#ff8fab]', style: { height: v + '%', animationDelay: i * .07 + 's' } }))), [0, 1, 2].map(i => h('div', { key: i, className: 'flex gap-3' }, bar(45, 0, 1), bar(20, 0, 2), bar(15, 'bg-[#ff8fab]/60', 3))));
+      if (n == 1) return h('div', { className: 'pop flex items-end gap-4' }, h('div', { className: 'flex-1 rounded-xl border border-white/25 p-4 space-y-3' }, bar(30, 'bg-[#ff8fab]'), h('div', { className: 'h-24 rounded-lg bg-[#8e1238]' }), h('div', { className: 'grid grid-cols-3 gap-2' }, [0, 1, 2].map(i => h('i', { key: i, className: 'block h-14 rounded-lg bg-white/10' })))),
+        h('div', { className: 'w-24 md:w-28 rounded-2xl border-2 border-white/40 p-2 space-y-2' }, bar(50, 'bg-[#ff8fab]'), h('div', { className: 'h-16 rounded-lg bg-[#8e1238]' }), [0, 1, 2].map(i => h('i', { key: i, className: 'block h-8 rounded-lg bg-white/10' }))));
+      const lines = n == 2 ? ['POST /api/orders', '201 Created', 'n8n: workflow started', 'Telegram: message sent'] : ['Reproduce the problem', 'Find the root cause', 'Fix and test', 'Ship the update'];
+      return h('ul', { className: 'pop font-semibold space-y-3' }, lines.map((l, i) => h('li', { key: l, className: 'slide flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-4', style: { animationDelay: i * .25 + 's' } }, h('i', { className: 'w-3 h-3 shrink-0 rounded-full ' + (n == 3 || i == 1 ? 'bg-emerald-300' : 'bg-[#ff8fab]') }), l)));
+    }
+
+    function Services() {
+      const [n, setN] = useState(0);
+      return h('section', { id: 'services', className: 'relative px-6 py-24' }, h('div', { className: 'max-w-6xl mx-auto' }, Head('Services', 'Pick one to see it in action. I don’t develop Android or iOS apps.'),
+        h('div', { className: 'grid lg:grid-cols-2 gap-10 items-center' },
+          h('div', null, OFFER.map(([t, d], i) => h('button', { key: t, 'aria-pressed': n == i, onClick: () => setN(i), onPointerEnter: e => e.pointerType == 'mouse' && setN(i), className: 'block w-full text-left py-6 border-b border-white/10 transition-all duration-500 ' + (n == i ? 'pl-5 border-l-4 border-l-[#ff6b8f]' : 'opacity-45') }, h('span', { className: 'block text-2xl md:text-4xl font-bold' }, t), n == i && h('span', { className: 'pop block mt-3 text-white/70 text-lg' }, d)))),
+          h('div', { 'aria-hidden': true, className: 'glass rounded-[2rem] p-6 md:p-8 min-h-[340px] flex flex-col justify-center' }, h('div', { key: n }, h(Preview, { n }))))));
+    }
+
+    const LAYERS = [['Interface', 'What your users see and touch', 'ReactJS, JavaScript, Tailwind CSS, Bootstrap, jQuery, AJAX, WPF, WinForms'], ['API and logic', 'Where the rules of your business live', 'C#, ASP.NET Core, Web API, MVC, PHP, RESTful APIs'], ['Database', 'Where your data stays fast and safe', 'SQL Server, MySQL, Supabase, MongoDB, MS Access'], ['Workflow and AI', 'How the work gets done', 'Git, GitHub, n8n, Clean Code, Debugging, Performance, Claude, ChatGPT, Gemini, DeepSeek']];
+    function Skills() {
+      const [n, setN] = useState(0);
+      return h('section', { id: 'skills', className: 'relative px-6 py-24' }, h('div', { className: 'max-w-6xl mx-auto' }, Head('Skills', 'The layers of an application. Choose one.'),
+        h('div', { className: 'grid lg:grid-cols-[.9fr_1.1fr] gap-14 items-center' },
+          h('div', { className: 'space-y-3 py-4' }, LAYERS.map(([t], i) => h('button', { key: t, 'aria-pressed': n == i, onClick: () => setN(i), className: 'slab block w-full rounded-2xl border px-6 py-6 text-left text-2xl font-bold ' + (n == i ? 'on bg-gradient-to-r from-[#a3143f] to-[#d6336c] border-[#ffb3c4]' : 'border-white/15 bg-white/5') }, t))),
+          h('div', { key: n, className: 'min-w-0' }, h('p', { className: 'pop text-2xl md:text-3xl font-light mb-8' }, LAYERS[n][1]),
+            h('ul', { className: 'grid grid-cols-2 sm:grid-cols-3 gap-4' }, LAYERS[n][2].split(', ').map((x, i) => h('li', { key: x, className: 'pop glass rounded-2xl p-5', style: { animationDelay: i * .06 + 's' } }, h('span', { 'aria-hidden': true, className: 'block text-4xl font-black text-[#ff8fab] mb-2' }, x[0]), h('span', { className: 'font-semibold' }, x))))))));
+    }
+
+    const RULES = [
+      [/account|invoice|inventory|pos|sales|erp|stock|محاسب|مخزون|مبيعات|فواتير/i, 'Business system', 'C#, WPF or ASP.NET Core, SQL Server', 'Integrated Accounting System'],
+      [/bot|telegram|automat|n8n|workflow|بوت|أتمتة|تيليجرام/i, 'Automation', 'n8n, Telegram Bot API, REST APIs', 'Telegram Automation Bot'],
+      [/\bai\b|assistant|chatbot|ذكاء/i, 'AI-powered workflow', 'n8n, AI models', 'Dar’ak Safety Assistant'],
+      [/store|shop|commerce|متجر/i, 'Online store', 'ReactJS, PHP or ASP.NET Core, MySQL', 'Online Store'],
+      [/site|web|landing|dashboard|platform|موقع|منصة|لوحة/i, 'Web application', 'ReactJS, Tailwind CSS, ASP.NET Core or PHP', 'Solar Charging Station'],
+      [/fix|bug|slow|speed|maint|صيانة|خطأ|بطيء/i, 'Maintenance and performance', 'Debugging, performance optimisation', 'Client website maintenance']];
+
+    function Matcher() {
+      const [q, setQ] = useState(''), [res, setRes] = useState(null), [msg, setMsg] = useState('');
+      const run = text => {
+        setQ(text); setMsg(''); if (!text.trim()) { setRes(null); setMsg('Describe your idea first, in English or Arabic.'); return }
+        const mobile = /android|iphone|ios\b|mobile app|أندرويد|ايفون|آيفون|تطبيق جوال/i.test(text);
+        setRes({ mobile, hits: RULES.filter(x => x[0].test(text)).slice(0, 2), brief: 'Hello Mahmoud,\nI need help with: ' + text + '\nMain features:\nTimeline:\nBudget:' })
+      };
+      const copy = () => navigator.clipboard.writeText(res.brief).then(() => setMsg('Copied. Paste it into your Mostaql message.'), () => setMsg('Select the text above and copy it.'));
+      return h('section', { id: 'ask', className: 'relative px-6 py-24' }, h('div', { className: 'max-w-3xl mx-auto glass rounded-[2rem] p-6 md:p-12' },
+        h('h2', { className: 'text-3xl md:text-5xl font-bold leading-tight' }, 'What do you want to build?'),
+        h('p', { className: 'mt-3 text-white/70' }, 'Describe it and get a suggested approach and a ready-to-send brief.'),
+        h('textarea', { value: q, rows: 3, dir: 'auto', 'aria-label': 'Your project idea', placeholder: 'e.g. An inventory system for my shop', onChange: e => setQ(e.target.value), className: 'mt-6 w-full rounded-2xl bg-black/40 border border-white/15 p-4 text-lg text-white outline-none focus:border-[#ff8fab]' }),
+        h('div', { className: 'mt-3 flex flex-wrap gap-2' }, ['Inventory and sales system', 'Online store', 'Telegram bot'].map(x => h('button', { key: x, onClick: () => run(x), className: 'glass rounded-full px-4 py-1.5 text-sm' }, x))),
+        h('button', { onClick: () => run(q), className: 'mt-6 rounded-full bg-white text-[#8e1238] font-bold px-8 py-3' }, 'Suggest a plan'),
+        res && h('div', { className: 'mt-8 border-t border-white/15 pt-6 space-y-4' },
+          res.mobile && h('p', { className: 'text-[#ffb3c4] font-semibold' }, 'Note: Mahmoud doesn’t develop Android or iOS apps.'),
+          res.hits.length ? res.hits.map(([, a, b, c]) => h('div', { key: a }, h('h3', { className: 'text-xl font-bold text-[#ff8fab]' }, a), h('p', null, 'Suggested tools: ' + b), h('p', { className: 'text-white/60' }, 'Related work: ' + c))) : h('p', null, 'No clear match. Send the brief and discuss it directly.'),
+          h('textarea', { readOnly: true, rows: 5, value: res.brief, dir: 'auto', 'aria-label': 'Project brief', className: 'w-full rounded-xl bg-black/40 p-4 text-white/90' }),
+          h('div', { className: 'flex flex-wrap gap-3' }, h('button', { onClick: copy, className: 'glass rounded-full px-6 py-2 font-bold' }, 'Copy brief'), h('a', { href: LINK, target: '_blank', rel: 'noopener', className: 'rounded-full bg-[#8e1238] px-6 py-2 font-bold' }, 'Open Mostaql'))),
+        h('p', { role: 'status', className: 'mt-3 text-[#ffb3c4]' }, msg)));
+    }
+
+    const Btn = (t, href, main) => h('a', { href, ...(href[0] !== '#' && { target: '_blank', rel: 'noopener' }), className: 'inline-block rounded-full px-9 py-4 font-bold transition duration-300 hover:scale-105 ' + (main ? 'bg-white text-[#8e1238]' : 'glass') }, t);
+    const Chips = l => h('ul', { className: 'flex flex-wrap gap-2 mt-8' }, l.split(', ').map(s => h('li', { key: s, className: 'glass rounded-full px-4 py-1.5 text-sm' }, s)));
+    function shapes(kind, N) {
+      const P = [], R = (a = 1) => (Math.random() - .5) * a, boxes = [[-2.3, -1.4, 1, 2.3], [-1, .05, 3.3, .85], [-1, -1.4, 1.5, 1.2], [.8, -1.4, 1.5, 1.2]];
+      for (let i = 0; i < N; i++) {
+        if (kind == 1) {
+          let x, y, z = R(.08);
+          if (i % 3 == 0) { const e = i % 12; if (e < 6) { x = R(5.2); y = [1.8, -1.8, 1.15][e % 3] } else { x = e < 9 ? -2.6 : 2.6; y = R(3.6) } }
+          else { const b = boxes[i % 4]; x = b[0] + Math.random() * b[2]; y = b[1] + Math.random() * b[3]; z = (i % 4) * .15 }
+          P.push(x, y, z)
+        }
+        else { const t = Math.random() * Math.PI * 2, dy = i % 2 ? (i % 4 < 2 ? .45 : -.45) : R(.9); P.push(1.8 * Math.cos(t), (i % 3 - 1) * 1.3 + dy, 1.8 * Math.sin(t)) }
+      }
+      return P;
+    }
+
+    function Cloud({ kind }) {
+      const ref = useRef();
+      useEffect(() => {
+        const el = ref.current; let r;
+        try { r = new THREE.WebGLRenderer({ alpha: true, antialias: true }) } catch (e) { return }
+        r.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(r.domElement);
+        const N = innerWidth < 768 ? 4000 : 8000, to = shapes(kind, N), from = to.map(() => (Math.random() - .5) * 12), pos = new Float32Array(from);
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xff9db5, size: .04, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending }));
+        pts.frustumCulled = false;
+        const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100); scene.add(pts);
+        let id, on = false, p = 0, t = 0;
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const draw = () => {
+          const e = p * p * (3 - 2 * p); for (let i = 0; i < pos.length; i++)pos[i] = from[i] + (to[i] - from[i]) * e;
+          g.attributes.position.needsUpdate = true; pts.rotation.y = Math.sin(t) * .45; pts.rotation.x = kind == 2 ? .3 : .08; r.render(scene, cam)
+        };
+        const size = () => { const a = el.clientWidth / el.clientHeight; r.setSize(el.clientWidth, el.clientHeight); cam.aspect = a; cam.position.z = 7.6 / Math.min(a, 1); cam.updateProjectionMatrix(); draw() };
+        const loop = () => { id = requestAnimationFrame(loop); if (!on) return; p = Math.min(1, p + .012); t += .008; draw() };
+        const io = new IntersectionObserver(x => on = x[0].isIntersecting, { threshold: .2 }); io.observe(el);
+        if (still) p = 1; addEventListener('resize', size); size(); if (!still) loop();
+        return () => { cancelAnimationFrame(id); io.disconnect(); removeEventListener('resize', size); r.dispose() };
+      }, []);
+      return h('div', { ref, 'aria-hidden': true, className: 'w-full h-[340px] md:h-[460px] lg:h-[600px] min-w-0' });
+    }
+
+    const POINTS = {
+      1: [['Responsive by design', 'Clear layouts from phone to desktop.'], ['Reusable components', 'Consistent screens that are easy to maintain.']],
+      2: [['Structured databases', 'Fast retrieval and financial reports.'], ['Clean APIs', 'RESTful services ready to connect to any front end.']]
+    };
+    const Chapter = (s, x, title, text, list, right) => h('section', { className: 'min-h-screen grid lg:grid-cols-2 items-center gap-10 px-6 py-20 max-w-7xl mx-auto' },
+      h('div', { className: 'min-w-0 ' + (right ? 'lg:order-2' : '') }, h('h2', { className: 'text-5xl md:text-7xl font-black leading-tight' }, title), h('p', { className: 'mt-6 text-xl text-white/75 leading-loose' }, text),
+        h('div', { className: 'grid sm:grid-cols-2 gap-4 mt-8' }, POINTS[s].map(([a, b]) => h('div', { key: a, className: 'glass rounded-2xl p-5' }, h('h3', { className: 'font-bold text-lg text-[#ff8fab]' }, a), h('p', { className: 'mt-1 text-white/70' }, b)))), Chips(list)),
+      h(Cloud, { kind: s }));
+
+    const big = t => h('b', { dir: 'ltr', className: 'block text-7xl lg:text-8xl font-black' }, t);
+    const CASES = [
+      ['Integrated Accounting System', 'A desktop system with a point of sale engine, fast data retrieval and financial reporting.', 'C#, WPF, SQL Server', 'from-[#a3143f] to-[#4a0519]', h('div', null, big('50,000+'), h('span', { className: 'text-white/70' }, 'items handled by the POS engine'))],
+      ['useSyncCookie', 'A lightweight React storage library that stays correct when things go wrong.', 'React, Cross-tab sync', 'from-[#3b0a1b] to-[#1b040c]', h('ul', { className: 'space-y-3 text-2xl font-bold' }, ['Automatic expiry', 'Synced between tabs', 'Quota limits handled', 'Corrupted JSON handled'].map(t => h('li', { key: t, className: 'glass rounded-xl px-5 py-3' }, t)))],
+      ['Dar’ak Safety Assistant', 'An AI workflow giving people facing threats or extortion quick, direct guidance.', 'n8n, AI', 'from-[#6b0f2b] to-[#25030e]', h('ol', { className: 'space-y-3 text-xl font-bold text-center' }, ['Someone asks for help', 'AI workflow in n8n', 'Clear, fast guidance'].map((t, i) => h('li', { key: t, className: 'rounded-2xl px-5 py-4 ' + (i == 1 ? 'bg-white text-[#8e1238]' : 'glass') }, t)))]];
+
+    const STATS = h('dl', { className: 'mt-12 flex flex-wrap gap-x-12 gap-y-4 border-t border-white/15 pt-6' }, [['9+', 'Years of experience'], ['50,000+', 'POS items handled'], ['5★', 'Client ratings']].map(([n, l]) => h('div', { key: l }, h('dt', { className: 'text-4xl font-black' }, n), h('dd', { className: 'text-white/60' }, l))));
+    const Head = (t, s) => h('div', { className: 'mb-12 border-b border-white/15 pb-6 md:flex items-end justify-between gap-8' }, h('h2', { className: 'text-4xl md:text-6xl font-black' }, t), h('p', { className: 'mt-3 text-lg text-white/60 md:max-w-sm' }, s));
+    const SERV = [['Business systems', 'Accounting and management software for desktop or web.'], ['Web applications', 'Responsive React interfaces with ASP.NET Core or PHP behind them.'], ['APIs and automation', 'REST APIs, n8n workflows and Telegram bots.'], ['Maintenance', 'Fixes, speed improvements and new features for existing sites.']];
+    const GROUPS = [['Backend and desktop', 'C#, ASP.NET Core, Web API, MVC, WPF, WinForms, PHP'], ['Frontend', 'ReactJS, JavaScript, Tailwind CSS, Bootstrap, jQuery, AJAX'], ['Databases', 'SQL Server, MySQL, Supabase, MongoDB, MS Access'], ['Tools and practice', 'Git, GitHub, n8n, Clean Code, Debugging, Performance']];
+    const TECH = ['React', 'ASP.NET Core', 'C#', 'SQL Server', 'PHP', 'Tailwind CSS', 'n8n', 'MySQL', 'Supabase'];
+
+    function App() {
+      useEffect(() => {
+        const root = document.documentElement;
+        const move = e => { root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px') };
+        const scroll = () => { const b = document.querySelector('.bar'); if (b) b.style.transform = 'scaleX(' + scrollY / Math.max(1, root.scrollHeight - innerHeight) + ')' };
+        addEventListener('pointermove', move); addEventListener('scroll', scroll, { passive: true });
+        return () => { removeEventListener('pointermove', move); removeEventListener('scroll', scroll) };
+      }, []);
+      return h(React.Fragment, null, h(Stage), h('div', { className: 'spot' }), h('div', { className: 'bar' }),
+        h('header', { className: 'fixed z-30 inset-x-4 md:inset-x-10 mt-3 glass rounded-full px-6 py-3 flex justify-between items-center', style: { top: 'env(safe-area-inset-top,0px)' } },
+          h('a', { href: '#top', className: 'font-black text-lg' }, 'MQ'),
+          h('nav', { className: 'flex gap-3 md:gap-9 text-xs md:text-base overflow-x-auto' }, ['Services', 'Work', 'Skills', 'About', 'Contact'].map(n => h('a', { key: n, href: '#' + n.toLowerCase(), className: 'hover:text-[#ff8fab]' }, n)))),
+        h('main', { className: 'relative' },
+          h('section', { id: 'top', className: 'lg:h-[220vh]' }, h('div', { className: 'lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center px-6 max-w-7xl mx-auto pt-24 pb-8' },
+            h('p', { lang: 'ar', dir: 'rtl', className: 'text-center text-xl md:text-2xl text-[#ffd3dd] leading-loose' }, '﴿وَفِي السَّمَاءِ رِزْقُكُمْ وَمَا تُوعَدُونَ﴾'),
+            h('div', { className: 'grid lg:grid-cols-2 gap-6 items-center' },
+              h('div', { className: 'in min-w-0' },
+                h('h1', { className: 'font-black leading-[1.05] text-[14vw] lg:text-[6.5rem]' }, h('span', { className: 'block shine' }, 'MAHMOUD'), h('span', { className: 'block outline' }, 'QASEM')),
+                h('p', { className: 'mt-5 text-xl md:text-2xl font-light max-w-lg' }, 'Full stack developer. Interface, API and database, built as one system.'),
+                h('div', { className: 'mt-7 flex flex-wrap gap-4' }, Btn('Start a project', LINK, true), Btn('See the work', '#work')), STATS),
+              h(Anatomy)))),
+          h('div', { 'aria-hidden': true, className: 'relative overflow-hidden py-6' }, h('div', { className: '-rotate-2 scale-105 bg-[#8e1238] py-5 shadow-2xl shadow-black' }, h('div', { className: 'run' }, [...TECH, ...TECH].map((t, i) => h('span', { key: i, className: 'px-8 text-3xl md:text-5xl font-black whitespace-nowrap ' + (i % 2 ? 'outline' : '') }, t))))),
+          Chapter(1, -2.8, 'Interfaces that feel instant', 'Responsive React front ends, designed to be clear on every screen.', 'ReactJS, JavaScript, Tailwind CSS', true),
+          Chapter(2, 2.8, 'Engines built to carry weight', 'APIs, business logic and databases that stay fast as data grows.', 'ASP.NET Core, REST APIs, SQL Server'),
+          h(Matcher),
+          h(Services),
+          h('section', { id: 'work', className: 'relative bg-[#0c0206] px-6 py-28' }, h('div', { className: 'max-w-6xl mx-auto' },
+            Head('Selected work', 'Three featured projects, followed by more.'),
+            CASES.map(([t, d, s, bg, art], i) => h('article', { key: t, className: `stack mb-10 rounded-[2rem] border border-white/15 bg-gradient-to-br ${bg} p-8 md:p-14 md:min-h-[460px] grid md:grid-cols-2 gap-10 items-center shadow-2xl shadow-black`, style: { top: 100 + i * 24 }, onPointerMove: e => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--cx', e.clientX - b.left + 'px'); e.currentTarget.style.setProperty('--cy', e.clientY - b.top + 'px') } },
+              h('div', null, h('h3', { className: 'text-4xl md:text-5xl font-black leading-tight' }, t), h('p', { className: 'mt-5 text-lg text-white/80 leading-loose' }, d), h('p', { className: 'mt-6 font-bold text-[#ffb3c4]' }, s)), art)),
+            h('div', { className: 'grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10' }, [['Solar Charging Station', 'Web app for a solar powered charging station'], ['Scalpers', 'Website for traders'], ['Online Store', 'AI-assisted, reviewed and tested by me'], ['Telegram Bot', 'Automation with n8n workflows']].map(([a, b]) => h('div', { key: a, className: 'glass rounded-2xl p-6 transition hover:bg-[#8e1238] hover:-translate-y-2' }, h('h3', { className: 'text-xl font-bold mb-2' }, a), h('p', { className: 'text-white/70' }, b)))))),
+          h(Skills),
+          h('section', { id: 'about', className: 'relative bg-white text-[#1c0a10] px-6 py-28' }, h('div', { className: 'max-w-6xl mx-auto grid md:grid-cols-[.8fr_1.2fr] gap-14 items-center' },
+            h('img', { src: PHOTO, alt: 'Mahmoud Qasem', className: 'w-full max-w-sm mx-auto aspect-[4/5] object-cover rounded-[2rem] grayscale shadow-[18px_18px_0_#8e1238]' }),
+            h('div', null, h('h2', { className: 'text-4xl md:text-6xl font-black leading-tight text-[#8e1238]' }, '9+ years of turning requirements into software'),
+              h('p', { className: 'mt-6 text-lg leading-loose' }, 'Senior freelancer on Mostaql since 2016, with dozens of projects delivered and 5-star client ratings. I analyse the need, design the system from scratch and keep the code maintainable, using AI tools such as Claude, ChatGPT, Gemini and DeepSeek to move faster.'),
+              h('dl', { className: 'mt-8 divide-y divide-[#e9e0e2] border-y border-[#e9e0e2]' }, [['2016 to now', 'Senior freelance developer, Mostaql'], ['Education', 'Information Technology, GTC, 2016'], ['Languages', 'Arabic (native), English (very good)']].map(([a, b]) => h('div', { key: a, className: 'grid sm:grid-cols-[140px_1fr] gap-1 py-4' }, h('dt', { className: 'font-bold text-[#8e1238]' }, a), h('dd', null, b))))))),
+          h('footer', { id: 'contact', 'data-s': 3, 'data-x': 0, className: 'min-h-screen flex flex-col items-center justify-center text-center px-6' },
+            h('h2', { className: 'text-6xl md:text-9xl font-black leading-none', style: { textShadow: '0 4px 40px #0c0206' } }, 'Let’s talk.'),
+            h('p', { className: 'my-8 text-xl', style: { textShadow: '0 2px 16px #0c0206' } }, 'Tell me what you need built.'), Btn('Contact me on Mostaql', LINK, true))));
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  </script>
+</body>
+
 </html>
